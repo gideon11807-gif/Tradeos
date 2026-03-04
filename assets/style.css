@@ -1,0 +1,285 @@
+/* ═══════════════════════════════════════════════════════════
+   TradeOS — Premium Dark Theme
+   Palette: Obsidian bg · Gold accents · Emerald signals
+   Font: Rajdhani (display) · DM Sans (body)
+═══════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ── Variables ─────────────────────────────────────────── */
+:root {
+    --bg-base:        #0a0c0f;
+    --bg-surface:     #111318;
+    --bg-card:        #161a21;
+    --bg-hover:       #1c2029;
+    --border:         #1f2433;
+    --border-bright:  #2a3040;
+
+    --gold:           #c9a84c;
+    --gold-light:     #e8c86d;
+    --gold-dim:       #7a6330;
+    --green:          #00c896;
+    --green-dim:      #006b50;
+    --red:            #f04f58;
+    --red-dim:        #7a1f24;
+
+    --text-primary:   #eef0f4;
+    --text-secondary: #8892a4;
+    --text-muted:     #4a5568;
+
+    --font-display:   'Rajdhani', sans-serif;
+    --font-body:      'DM Sans', sans-serif;
+
+    --radius:         8px;
+    --radius-lg:      14px;
+    --glow-gold:      0 0 20px rgba(201, 168, 76, 0.15);
+    --glow-green:     0 0 20px rgba(0, 200, 150, 0.15);
+}
+
+/* ── Base & Background ─────────────────────────────────── */
+.stApp {
+    background-color: var(--bg-base) !important;
+    background-image:
+        radial-gradient(ellipse at 20% 0%, rgba(201, 168, 76, 0.04) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 100%, rgba(0, 200, 150, 0.04) 0%, transparent 50%);
+    font-family: var(--font-body) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Subtle grid texture overlay */
+.stApp::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ── Sidebar ───────────────────────────────────────────── */
+[data-testid="stSidebar"] {
+    background-color: var(--bg-surface) !important;
+    border-right: 1px solid var(--border) !important;
+}
+
+[data-testid="stSidebar"]::before {
+    content: '';
+    display: block;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--green));
+    margin-bottom: 1rem;
+}
+
+[data-testid="stSidebarNav"] a {
+    color: var(--text-secondary) !important;
+    font-family: var(--font-body) !important;
+    font-size: 0.9rem !important;
+    border-radius: var(--radius) !important;
+    padding: 0.5rem 0.75rem !important;
+    transition: all 0.2s ease !important;
+    border-left: 2px solid transparent !important;
+}
+
+[data-testid="stSidebarNav"] a:hover {
+    background-color: var(--bg-hover) !important;
+    color: var(--gold-light) !important;
+    border-left-color: var(--gold) !important;
+}
+
+[data-testid="stSidebarNav"] a[aria-selected="true"] {
+    background-color: var(--bg-card) !important;
+    color: var(--gold-light) !important;
+    border-left-color: var(--gold) !important;
+    font-weight: 500 !important;
+}
+
+/* ── Typography ────────────────────────────────────────── */
+h1, h2, h3 {
+    font-family: var(--font-display) !important;
+    letter-spacing: 0.03em !important;
+    color: var(--text-primary) !important;
+}
+
+h1 {
+    font-size: 2.2rem !important;
+    font-weight: 700 !important;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+h2 {
+    font-size: 1.4rem !important;
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding-bottom: 0.4rem !important;
+}
+
+h3 {
+    font-size: 1.1rem !important;
+    color: var(--text-secondary) !important;
+}
+
+p, li, label, .stMarkdown {
+    font-family: var(--font-body) !important;
+    color: var(--text-secondary) !important;
+}
+
+/* ── Metric Cards ──────────────────────────────────────── */
+[data-testid="stMetric"] {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 1.2rem 1.4rem !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+[data-testid="stMetric"]:hover {
+    border-color: var(--gold-dim) !important;
+    box-shadow: var(--glow-gold) !important;
+}
+
+[data-testid="stMetricLabel"] {
+    font-family: var(--font-body) !important;
+    font-size: 0.75rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: var(--text-muted) !important;
+}
+
+[data-testid="stMetricValue"] {
+    font-family: var(--font-display) !important;
+    font-size: 1.9rem !important;
+    font-weight: 700 !important;
+    color: var(--gold-light) !important;
+}
+
+[data-testid="stMetricDelta"] {
+    font-size: 0.8rem !important;
+}
+
+/* ── Buttons ───────────────────────────────────────────── */
+.stButton > button {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dim)) !important;
+    color: var(--bg-base) !important;
+    font-family: var(--font-display) !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.05em !important;
+    border: none !important;
+    border-radius: var(--radius) !important;
+    padding: 0.55rem 1.5rem !important;
+    transition: all 0.2s ease !important;
+    box-shadow: 0 2px 12px rgba(201, 168, 76, 0.2) !important;
+}
+
+.stButton > button:hover {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold)) !important;
+    box-shadow: 0 4px 20px rgba(201, 168, 76, 0.35) !important;
+    transform: translateY(-1px) !important;
+}
+
+.stButton > button[kind="primary"] {
+    background: linear-gradient(135deg, var(--green), var(--green-dim)) !important;
+    color: var(--bg-base) !important;
+    box-shadow: 0 2px 12px rgba(0, 200, 150, 0.2) !important;
+}
+
+.stButton > button[kind="primary"]:hover {
+    box-shadow: 0 4px 20px rgba(0, 200, 150, 0.35) !important;
+}
+
+/* ── Form Inputs ───────────────────────────────────────── */
+.stTextInput > div > div > input,
+.stNumberInput > div > div > input,
+.stTextArea > div > div > textarea,
+.stSelectbox > div > div {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-bright) !important;
+    border-radius: var(--radius) !important;
+    color: var(--text-primary) !important;
+    font-family: var(--font-body) !important;
+    transition: border-color 0.2s ease !important;
+}
+
+.stTextInput > div > div > input:focus,
+.stNumberInput > div > div > input:focus,
+.stTextArea > div > div > textarea:focus {
+    border-color: var(--gold) !important;
+    box-shadow: 0 0 0 2px rgba(201, 168, 76, 0.15) !important;
+}
+
+/* ── Select Slider ─────────────────────────────────────── */
+.stSlider > div > div > div > div {
+    background: var(--gold) !important;
+}
+
+/* ── Dataframe / Tables ────────────────────────────────── */
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-lg) !important;
+    overflow: hidden !important;
+}
+
+/* ── Alerts & Info Boxes ───────────────────────────────── */
+.stAlert {
+    border-radius: var(--radius) !important;
+    border: 1px solid var(--border-bright) !important;
+    font-family: var(--font-body) !important;
+}
+
+[data-testid="stInfoMessage"] {
+    background-color: rgba(201, 168, 76, 0.08) !important;
+    border-color: var(--gold-dim) !important;
+    color: var(--text-secondary) !important;
+}
+
+[data-testid="stSuccessMessage"] {
+    background-color: rgba(0, 200, 150, 0.08) !important;
+    border-color: var(--green-dim) !important;
+}
+
+[data-testid="stErrorMessage"] {
+    background-color: rgba(240, 79, 88, 0.08) !important;
+    border-color: var(--red-dim) !important;
+}
+
+/* ── Divider ───────────────────────────────────────────── */
+hr {
+    border-color: var(--border) !important;
+    margin: 1.5rem 0 !important;
+}
+
+/* ── Expander ──────────────────────────────────────────── */
+[data-testid="stExpander"] {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+}
+
+/* ── Caption / Small text ──────────────────────────────── */
+.stCaption, caption {
+    color: var(--text-muted) !important;
+    font-size: 0.78rem !important;
+    letter-spacing: 0.02em !important;
+}
+
+/* ── Progress Bar ──────────────────────────────────────── */
+.stProgress > div > div > div {
+    background: linear-gradient(90deg, var(--gold), var(--green)) !important;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb {
+    background: var(--border-bright);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--gold-dim); }

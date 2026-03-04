@@ -1,0 +1,220 @@
+/* ═══════════════════════════════════════════════════════════
+   TradeOS — Light Theme
+   Palette: Warm white bg · Deep navy text · Gold & green accents
+═══════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+    --bg-base:        #f8f7f4;
+    --bg-surface:     #ffffff;
+    --bg-card:        #ffffff;
+    --bg-hover:       #f2f0ec;
+    --border:         #e8e4dc;
+    --border-bright:  #d4cfc4;
+
+    --gold:           #b8922a;
+    --gold-light:     #c9a84c;
+    --gold-dim:       #e8d5a0;
+    --green:          #00a878;
+    --green-dim:      #c8f0e4;
+    --red:            #d93025;
+    --red-dim:        #fce8e6;
+
+    --text-primary:   #1a1f2e;
+    --text-secondary: #4a5568;
+    --text-muted:     #9aa3b2;
+
+    --font-display:   'Rajdhani', sans-serif;
+    --font-body:      'DM Sans', sans-serif;
+
+    --radius:         8px;
+    --radius-lg:      14px;
+}
+
+.stApp {
+    background-color: var(--bg-base) !important;
+    background-image:
+        radial-gradient(ellipse at 10% 0%, rgba(201, 168, 76, 0.06) 0%, transparent 40%),
+        radial-gradient(ellipse at 90% 100%, rgba(0, 168, 120, 0.05) 0%, transparent 40%);
+    font-family: var(--font-body) !important;
+    color: var(--text-primary) !important;
+}
+
+[data-testid="stSidebar"] {
+    background-color: var(--bg-surface) !important;
+    border-right: 1px solid var(--border) !important;
+    box-shadow: 2px 0 12px rgba(0,0,0,0.04) !important;
+}
+
+[data-testid="stSidebar"]::before {
+    content: '';
+    display: block;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--green));
+    margin-bottom: 1rem;
+}
+
+[data-testid="stSidebarNav"] a {
+    color: var(--text-secondary) !important;
+    font-family: var(--font-body) !important;
+    font-size: 0.9rem !important;
+    border-radius: var(--radius) !important;
+    padding: 0.5rem 0.75rem !important;
+    transition: all 0.2s ease !important;
+    border-left: 2px solid transparent !important;
+}
+
+[data-testid="stSidebarNav"] a:hover {
+    background-color: var(--bg-hover) !important;
+    color: var(--gold) !important;
+    border-left-color: var(--gold) !important;
+}
+
+[data-testid="stSidebarNav"] a[aria-selected="true"] {
+    background-color: var(--gold-dim) !important;
+    color: var(--gold) !important;
+    border-left-color: var(--gold) !important;
+    font-weight: 500 !important;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-display) !important;
+    letter-spacing: 0.03em !important;
+}
+
+h1 {
+    font-size: 2.2rem !important;
+    font-weight: 700 !important;
+    background: linear-gradient(135deg, var(--gold), #8a6520);
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+h2 {
+    font-size: 1.4rem !important;
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding-bottom: 0.4rem !important;
+}
+
+h3 {
+    font-size: 1.1rem !important;
+    color: var(--text-secondary) !important;
+}
+
+p, li, label, .stMarkdown {
+    font-family: var(--font-body) !important;
+    color: var(--text-secondary) !important;
+}
+
+[data-testid="stMetric"] {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 1.2rem 1.4rem !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04) !important;
+    transition: box-shadow 0.2s ease !important;
+}
+
+[data-testid="stMetric"]:hover {
+    box-shadow: 0 4px 16px rgba(184, 146, 42, 0.15) !important;
+    border-color: var(--gold-light) !important;
+}
+
+[data-testid="stMetricLabel"] {
+    font-family: var(--font-body) !important;
+    font-size: 0.75rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: var(--text-muted) !important;
+}
+
+[data-testid="stMetricValue"] {
+    font-family: var(--font-display) !important;
+    font-size: 1.9rem !important;
+    font-weight: 700 !important;
+    color: var(--gold) !important;
+}
+
+.stButton > button {
+    background: linear-gradient(135deg, var(--gold), #8a6520) !important;
+    color: #ffffff !important;
+    font-family: var(--font-display) !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.05em !important;
+    border: none !important;
+    border-radius: var(--radius) !important;
+    padding: 0.55rem 1.5rem !important;
+    transition: all 0.2s ease !important;
+    box-shadow: 0 2px 8px rgba(184, 146, 42, 0.25) !important;
+}
+
+.stButton > button:hover {
+    box-shadow: 0 4px 16px rgba(184, 146, 42, 0.4) !important;
+    transform: translateY(-1px) !important;
+}
+
+.stButton > button[kind="primary"] {
+    background: linear-gradient(135deg, var(--green), #006b50) !important;
+    box-shadow: 0 2px 8px rgba(0, 168, 120, 0.25) !important;
+}
+
+.stTextInput > div > div > input,
+.stNumberInput > div > div > input,
+.stTextArea > div > div > textarea,
+.stSelectbox > div > div {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-bright) !important;
+    border-radius: var(--radius) !important;
+    color: var(--text-primary) !important;
+    font-family: var(--font-body) !important;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04) !important;
+}
+
+.stTextInput > div > div > input:focus,
+.stNumberInput > div > div > input:focus,
+.stTextArea > div > div > textarea:focus {
+    border-color: var(--gold) !important;
+    box-shadow: 0 0 0 2px rgba(184, 146, 42, 0.15) !important;
+}
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-lg) !important;
+    overflow: hidden !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04) !important;
+}
+
+.stAlert {
+    border-radius: var(--radius) !important;
+    font-family: var(--font-body) !important;
+}
+
+hr {
+    border-color: var(--border) !important;
+    margin: 1.5rem 0 !important;
+}
+
+[data-testid="stExpander"] {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04) !important;
+}
+
+.stProgress > div > div > div {
+    background: linear-gradient(90deg, var(--gold), var(--green)) !important;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb {
+    background: var(--border-bright);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--gold-light); }
